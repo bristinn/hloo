@@ -1,200 +1,262 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta property="og:title" content="Hey ✨">
-<meta property="og:description" content="A little birthday surprise is waiting for you.">
-
-<title>Hey ✨</title>
+<title>Hey Devananda 🎂</title>
 
 <style>
+
+/* =====================================
+   GENERAL
+===================================== */
+
 * {
-    box-sizing: border-box;
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
-    font-family: "Trebuchet MS", sans-serif;
-    min-height: 100vh;
-    overflow-x: hidden;
+    font-family: 'Trebuchet MS', sans-serif;
+
     color: white;
-    background: linear-gradient(135deg, #ffb6d9, #b8a4ff, #9de7ff);
-    background-size: 300% 300%;
-    animation: backgroundMove 12s ease infinite;
+
+    background: #160b24;
+
+    min-height: 100vh;
+
+    overflow-x: hidden;
 }
 
-@keyframes backgroundMove {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
+/* =====================================
+   BACKGROUND VIDEO
+===================================== */
+
+#bgVideo {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    z-index: 0;
+
+    pointer-events: none;
 }
 
-button {
-    border: none;
-    cursor: pointer;
-    font-family: inherit;
-    transition: 0.3s;
+.video-overlay {
+    position: fixed;
+
+    inset: 0;
+
+    background: rgba(15, 5, 25, 0.65);
+
+    z-index: 1;
+
+    pointer-events: none;
 }
 
-button:hover {
-    transform: scale(1.06);
+/* =====================================
+   FLOATING BACKGROUND
+===================================== */
+
+#floatingContainer {
+    position: fixed;
+
+    inset: 0;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    z-index: 3;
 }
 
-button:active {
-    transform: scale(0.96);
+.floating {
+    position: absolute;
+
+    bottom: -50px;
+
+    font-size: 25px;
+
+    animation: floatUp 12s linear forwards;
+
+    opacity: 0.7;
 }
+
+@keyframes floatUp {
+
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+
+}
+
+/* =====================================
+   PAGES
+===================================== */
 
 .page {
     display: none;
+
+    position: relative;
+
+    z-index: 2;
+
     min-height: 100vh;
+
     padding: 35px 18px;
+
     text-align: center;
+
     align-items: center;
     justify-content: center;
+
     flex-direction: column;
-    position: relative;
-    z-index: 2;
+
+    animation: fadeIn 0.8s ease;
 }
 
 .page.active {
     display: flex;
-    animation: pageAppear 0.8s ease;
 }
 
-@keyframes pageAppear {
+@keyframes fadeIn {
+
     from {
         opacity: 0;
-        transform: translateY(20px);
+        transform: translateY(15px);
     }
 
     to {
         opacity: 1;
         transform: translateY(0);
     }
+
 }
 
+/* =====================================
+   TEXT
+===================================== */
+
 h1 {
-    font-size: clamp(2rem, 7vw, 3.5rem);
-    margin-bottom: 15px;
-    text-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    font-size: clamp(30px, 6vw, 55px);
+
+    margin-bottom: 20px;
+
+    text-shadow: 0 0 20px #ff9dd8;
 }
 
 h2 {
-    font-size: clamp(1.5rem, 5vw, 2.5rem);
-    margin-bottom: 15px;
+    font-size: clamp(23px, 4vw, 38px);
+
+    margin-bottom: 20px;
 }
 
 p {
-    font-size: 1.1rem;
-    line-height: 1.7;
-    max-width: 600px;
-    margin: 10px auto;
+    font-size: 17px;
+
+    line-height: 1.8;
+
+    max-width: 650px;
+
+    margin: 12px auto;
 }
 
-.card {
-    width: min(100%, 700px);
-    padding: 30px 22px;
-    border-radius: 30px;
-    background: rgba(255,255,255,0.22);
-    border: 1px solid rgba(255,255,255,0.5);
-    backdrop-filter: blur(15px);
-    box-shadow: 0 15px 40px rgba(75,35,100,0.15);
+.glow {
+    color: #ffd5f1;
+
+    text-shadow:
+        0 0 10px #ff75c8,
+        0 0 25px #ff75c8;
 }
 
-.main-btn {
-    padding: 14px 28px;
-    border-radius: 50px;
-    background: white;
-    color: #d64f98;
-    font-size: 1rem;
-    font-weight: bold;
+/* =====================================
+   BUTTONS
+===================================== */
+
+button {
+    border: none;
+
+    padding: 14px 25px;
+
     margin: 10px;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
-}
 
-.secondary-btn {
-    padding: 12px 24px;
-    border-radius: 50px;
-    background: rgba(255,255,255,0.25);
-    color: white;
-    border: 1px solid white;
-    font-size: 1rem;
-    margin: 8px;
-}
-
-.music-btn {
-    position: fixed;
-    top: 15px;
-    right: 15px;
-    z-index: 100;
-    padding: 12px 16px;
     border-radius: 30px;
-    background: rgba(255,255,255,0.85);
-    color: #b34f9b;
+
+    font-size: 16px;
+
     font-weight: bold;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+
+    cursor: pointer;
+
+    color: #3b1640;
+
+    background: linear-gradient(
+        135deg,
+        #ffd6ec,
+        #ff9fd7
+    );
+
+    box-shadow:
+        0 0 20px rgba(255, 130, 210, 0.4);
+
+    transition: 0.3s;
 }
 
-.teddy {
+button:hover {
+    transform: scale(1.08);
+
+    box-shadow: 0 0 30px #ff8ed0;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+.secondary {
+    background: linear-gradient(
+        135deg,
+        #e5d4ff,
+        #bca0ff
+    );
+}
+
+/* =====================================
+   TEDDY
+===================================== */
+
+.big-teddy {
     font-size: 100px;
-    display: inline-block;
-    cursor: pointer;
-    animation: teddyFloat 2.5s ease-in-out infinite;
+
+    animation: teddyBounce 2s infinite;
 }
 
-@keyframes teddyFloat {
-    0%, 100% {
-        transform: translateY(0) rotate(-3deg);
-    }
+@keyframes teddyBounce {
 
-    50% {
-        transform: translateY(-15px) rotate(3deg);
-    }
-}
-
-.gift-box {
-    font-size: 110px;
-    cursor: pointer;
-    display: inline-block;
-    animation: giftBounce 1.5s infinite;
-}
-
-@keyframes giftBounce {
-    0%, 100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-12px);
-    }
-}
-
-/* BALLOONS */
-
-.balloon-area {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 15px;
-    margin: 25px 0;
-}
-
-.balloon {
-    font-size: 75px;
-    cursor: pointer;
-    display: inline-block;
-    animation: balloonFloat 2s ease-in-out infinite;
-    filter: drop-shadow(0 8px 8px rgba(0,0,0,0.15));
-}
-
-.balloon:nth-child(even) {
-    animation-delay: 0.5s;
-}
-
-@keyframes balloonFloat {
     0%, 100% {
         transform: translateY(0);
     }
@@ -202,835 +264,1171 @@ p {
     50% {
         transform: translateY(-15px);
     }
+
 }
 
-.balloon.pop {
-    animation: balloonPop 0.35s forwards;
-}
+/* =====================================
+   GIFT BOX
+===================================== */
 
-@keyframes balloonPop {
-    0% {
-        transform: scale(1);
-        opacity: 1;
-    }
+.gift {
+    font-size: 120px;
 
-    50% {
-        transform: scale(1.5);
-        opacity: 0.8;
-    }
-
-    100% {
-        transform: scale(0);
-        opacity: 0;
-    }
-}
-
-.gold-balloon {
-    font-size: 100px;
     cursor: pointer;
-    animation: goldFloat 2s infinite;
-    filter: drop-shadow(0 0 15px gold);
+
+    animation: giftBounce 1.5s infinite;
 }
 
-@keyframes goldFloat {
+@keyframes giftBounce {
+
     0%, 100% {
-        transform: translateY(0) rotate(-5deg);
+        transform: translateY(0);
     }
 
     50% {
-        transform: translateY(-20px) rotate(5deg);
+        transform: translateY(-12px);
     }
+
 }
 
-.word-reveal {
-    font-size: 2rem;
+/* =====================================
+   BALLOONS
+===================================== */
+
+.balloon-container {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    margin: 25px 0;
+}
+
+.balloon {
+    width: 85px;
+    height: 110px;
+
+    border-radius: 50% 50% 45% 45%;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 18px;
+
     font-weight: bold;
-    min-height: 45px;
+
     color: white;
-    text-shadow: 0 3px 10px rgba(0,0,0,0.2);
+
+    cursor: pointer;
+
+    position: relative;
+
+    box-shadow:
+        inset -10px -10px 15px rgba(0,0,0,0.2);
+
+    animation: balloonFloat 2s infinite ease-in-out;
+
+    transition: 0.3s;
 }
 
-/* CAKE */
+.balloon::after {
+    content: "";
+
+    position: absolute;
+
+    bottom: -30px;
+
+    width: 2px;
+    height: 30px;
+
+    background: white;
+}
+
+.balloon:nth-child(1) {
+    background: #ff5e9c;
+}
+
+.balloon:nth-child(2) {
+    background: #8c7bff;
+}
+
+.balloon:nth-child(3) {
+    background: #42d9c8;
+}
+
+.balloon:nth-child(4) {
+    background: #ffb347;
+}
+
+.balloon:nth-child(5) {
+    background: linear-gradient(
+        135deg,
+        #fff0a6,
+        #ffbf00
+    );
+
+    color: #5c3300;
+}
+
+@keyframes balloonFloat {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+
+}
+
+/* =====================================
+   CAKE
+===================================== */
 
 .cake {
-    font-size: 120px;
-    margin: 15px;
-    display: inline-block;
+    font-size: 110px;
+
+    margin: 20px;
+
+    animation: cakeGlow 2s infinite;
 }
 
-.candle {
-    font-size: 45px;
-    display: inline-block;
-    animation: candleGlow 1s infinite alternate;
-}
+@keyframes cakeGlow {
 
-@keyframes candleGlow {
-    from {
-        filter: drop-shadow(0 0 3px orange);
+    0%, 100% {
+        filter: drop-shadow(0 0 5px #ffb6d9);
     }
 
-    to {
-        filter: drop-shadow(0 0 15px yellow);
+    50% {
+        filter: drop-shadow(0 0 25px #ff8ecb);
     }
+
 }
 
-/* BOUQUET */
+/* =====================================
+   BOUQUET
+===================================== */
 
 .bouquet {
-    font-size: 110px;
+    font-size: 100px;
+
     cursor: pointer;
-    display: inline-block;
-    transition: 0.8s;
+
+    transition: 0.5s;
 }
 
-.bouquet.open {
-    transform: scale(1.3) rotate(10deg);
+.bouquet:hover {
+    transform: scale(1.15) rotate(-5deg);
 }
 
-/* FOUR PHOTO GALLERY */
+/* =====================================
+   PHOTO GALLERY
+===================================== */
 
 .photo-gallery {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
-    margin: 30px auto;
-    max-width: 550px;
+
+    grid-template-columns:
+        repeat(2, minmax(120px, 220px));
+
+    gap: 15px;
+
+    margin: 25px auto;
 }
 
-.polaroid {
-    background: #fffaf3;
-    padding: 10px 10px 18px;
-    border-radius: 5px;
-    color: #76516a;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-    transform: rotate(-3deg);
-    animation: photoAppear 1s ease both;
-    transition: transform 0.4s;
+.photo-card {
+    background: white;
+
+    padding: 8px 8px 18px;
+
+    border-radius: 8px;
+
+    transform: rotate(-2deg);
+
+    box-shadow:
+        0 0 20px rgba(0,0,0,0.3);
+
+    transition: 0.3s;
 }
 
-.polaroid:nth-child(2) {
-    transform: rotate(4deg);
-    animation-delay: 0.2s;
-}
-
-.polaroid:nth-child(3) {
+.photo-card:nth-child(even) {
     transform: rotate(3deg);
-    animation-delay: 0.4s;
 }
 
-.polaroid:nth-child(4) {
-    transform: rotate(-4deg);
-    animation-delay: 0.6s;
-}
-
-.polaroid:hover {
+.photo-card:hover {
     transform: rotate(0deg) scale(1.05);
-    z-index: 5;
 }
 
-.polaroid img {
-    display: block;
+.photo-card img {
     width: 100%;
     height: 180px;
+
     object-fit: cover;
-    border-radius: 3px;
-    background: #f5e7f0;
+
+    display: block;
 }
 
-.polaroid p {
-    font-family: Georgia, serif;
-    font-size: 0.95rem;
-    margin: 12px 0 0;
-    line-height: 1.4;
-    color: #76516a;
+.photo-card p {
+    color: #55334e;
+
+    font-size: 13px;
+
+    margin: 8px 0 0;
 }
 
-@keyframes photoAppear {
-    from {
-        opacity: 0;
-        transform: translateY(35px) rotate(0deg) scale(0.8);
-    }
+/* =====================================
+   HER VIDEO MOMENTS
+===================================== */
 
-    to {
-        opacity: 1;
-    }
+.video-moments {
+    width: 100%;
+
+    max-width: 750px;
+
+    margin: 35px auto;
 }
 
-/* BIRTHDAY UNIVERSE */
+.video-heading {
+    font-size: 28px;
+
+    color: #ffd6f1;
+
+    margin-bottom: 10px;
+
+    text-shadow:
+        0 0 15px #ff75c8;
+}
+
+.video-description {
+    font-size: 15px;
+
+    opacity: 0.9;
+
+    margin-bottom: 25px;
+}
+
+.reel-gallery {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(220px, 1fr));
+
+    gap: 20px;
+
+    width: 100%;
+}
+
+.reel-card {
+    position: relative;
+
+    padding: 10px;
+
+    border-radius: 25px;
+
+    background: rgba(255, 255, 255, 0.12);
+
+    border: 1px solid rgba(255, 255, 255, 0.3);
+
+    box-shadow:
+        0 0 20px rgba(255, 130, 210, 0.25);
+
+    backdrop-filter: blur(8px);
+
+    overflow: hidden;
+
+    transition: 0.4s;
+}
+
+.reel-card:hover {
+    transform: translateY(-8px);
+
+    box-shadow:
+        0 0 35px rgba(255, 130, 210, 0.5);
+}
+
+.reel-card video {
+    width: 100%;
+
+    aspect-ratio: 9 / 16;
+
+    object-fit: contain;
+
+    display: block;
+
+    border-radius: 18px;
+
+    background: #100817;
+}
+
+.reel-caption {
+    font-size: 14px;
+
+    color: #ffe0f5;
+
+    margin-top: 12px;
+    margin-bottom: 5px;
+}
+
+.video-decoration {
+    font-size: 18px;
+
+    margin-bottom: 10px;
+
+    color: #ffd6f1;
+}
+
+/* =====================================
+   UNIVERSE
+===================================== */
 
 .universe {
-    background: radial-gradient(circle at top, #24235c, #090923 70%);
+    position: relative;
+
+    width: 100%;
+
+    max-width: 600px;
+
+    min-height: 350px;
+
+    margin: 20px auto;
+
+    border-radius: 25px;
+
+    background: rgba(10, 5, 35, 0.55);
+
     overflow: hidden;
-}
-
-.universe .card {
-    background: rgba(255,255,255,0.08);
-    border-color: rgba(255,255,255,0.2);
-}
-
-.moon {
-    font-size: 90px;
-    animation: moonGlow 3s infinite alternate;
-}
-
-@keyframes moonGlow {
-    from {
-        filter: drop-shadow(0 0 5px white);
-    }
-
-    to {
-        filter: drop-shadow(0 0 30px #ffe9a8);
-    }
 }
 
 .star {
     position: absolute;
+
     color: white;
+
     animation: starTwinkle 2s infinite alternate;
-    pointer-events: none;
 }
 
 @keyframes starTwinkle {
+
     from {
         opacity: 0.3;
-        transform: scale(0.7);
+        transform: scale(0.8);
     }
 
     to {
         opacity: 1;
         transform: scale(1.3);
     }
+
 }
 
-/* LETTER */
+.moon {
+    font-size: 80px;
 
-.letter {
-    background: #fff9f1;
-    color: #68445b;
-    padding: 25px;
-    border-radius: 20px;
-    max-width: 600px;
+    margin-top: 70px;
+
+    animation: moonGlow 3s infinite alternate;
+}
+
+@keyframes moonGlow {
+
+    from {
+        filter: drop-shadow(0 0 10px #fff);
+    }
+
+    to {
+        filter: drop-shadow(0 0 35px #d9caff);
+    }
+
+}
+
+/* =====================================
+   LETTER
+===================================== */
+
+.letter-box {
+    max-width: 650px;
+
     width: 100%;
-    min-height: 250px;
+
+    background: rgba(255, 255, 255, 0.12);
+
+    border: 1px solid rgba(255,255,255,0.25);
+
+    padding: 25px;
+
+    border-radius: 20px;
+
+    backdrop-filter: blur(8px);
+
     text-align: left;
+
     line-height: 1.9;
-    font-size: 1.05rem;
-    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
-    white-space: pre-wrap;
+
+    font-size: 17px;
+
+    min-height: 250px;
 }
 
-/* SECRET HEART */
+/* =====================================
+   SECRET HEART
+===================================== */
 
-.heart {
-    font-size: 90px;
+.secret-heart {
+    font-size: 100px;
+
     cursor: pointer;
-    animation: heartBeat 1.2s infinite;
-    display: inline-block;
+
+    animation: heartBeat 1.5s infinite;
 }
 
 @keyframes heartBeat {
+
     0%, 100% {
         transform: scale(1);
     }
 
-    25% {
+    50% {
         transform: scale(1.15);
     }
 
-    50% {
-        transform: scale(1);
-    }
-
-    75% {
-        transform: scale(1.2);
-    }
 }
 
-.hidden {
-    display: none !important;
-}
-
-/* POPUP */
+/* =====================================
+   POPUP
+===================================== */
 
 .popup {
     position: fixed;
-    z-index: 200;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: min(90%, 400px);
-    padding: 25px;
+
+    inset: 0;
+
+    background: rgba(0,0,0,0.7);
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    z-index: 1000;
+}
+
+.popup-content {
+    background: #fff0fa;
+
+    color: #5c2450;
+
+    padding: 30px;
+
     border-radius: 25px;
-    background: white;
-    color: #c04c91;
-    box-shadow: 0 15px 50px rgba(0,0,0,0.25);
-    text-align: center;
-    animation: pageAppear 0.4s ease;
+
+    max-width: 400px;
+
+    width: 100%;
+
+    animation: fadeIn 0.5s;
 }
 
-.popup button {
-    margin-top: 15px;
+.popup-content h2 {
+    color: #d63384;
 }
 
-/* FLOATING EMOJIS */
-
-.floating {
-    position: fixed;
-    bottom: -50px;
-    pointer-events: none;
-    z-index: 1;
-    animation: floatUp linear forwards;
+.popup-content p {
+    font-size: 17px;
 }
 
-@keyframes floatUp {
-    to {
-        transform: translateY(-120vh) rotate(360deg);
-        opacity: 0;
-    }
-}
-
-/* CONFETTI */
+/* =====================================
+   CONFETTI
+===================================== */
 
 .confetti {
     position: fixed;
+
     top: -20px;
-    z-index: 300;
+
+    z-index: 999;
+
+    animation: confettiFall 4s linear forwards;
+
     pointer-events: none;
-    animation: confettiFall 3s linear forwards;
 }
 
 @keyframes confettiFall {
+
     to {
         transform: translateY(110vh) rotate(720deg);
         opacity: 0;
     }
+
 }
 
-.small-note {
-    font-size: 0.9rem;
-    opacity: 0.9;
-}
+/* =====================================
+   FOOTER
+===================================== */
 
-footer {
-    margin-top: 20px;
-    font-size: 0.85rem;
+.footer {
+    font-size: 13px;
+
     opacity: 0.8;
+
+    margin-top: 25px;
 }
 
-/* MOBILE RESPONSIVE */
+/* =====================================
+   MOBILE
+===================================== */
 
-@media (max-width: 480px) {
-    .card {
-        padding: 25px 16px;
+@media (max-width: 600px) {
+
+    .photo-gallery {
+        grid-template-columns:
+            repeat(2, minmax(110px, 160px));
+    }
+
+    .photo-card img {
+        height: 140px;
     }
 
     .balloon {
-        font-size: 60px;
+        width: 65px;
+        height: 90px;
+
+        font-size: 14px;
+    }
+
+    .letter-box {
+        padding: 18px;
+
+        font-size: 15px;
     }
 
     .cake {
-        font-size: 95px;
+        font-size: 90px;
     }
 
-    .letter {
-        font-size: 0.98rem;
-        padding: 20px;
+    .reel-gallery {
+        grid-template-columns: 1fr;
     }
 
-    .photo-gallery {
-        gap: 12px;
+    .reel-card {
+        max-width: 320px;
+
+        margin: auto;
+
+        width: 100%;
     }
 
-    .polaroid {
-        padding: 7px 7px 13px;
-    }
-
-    .polaroid img {
-        height: 135px;
-    }
-
-    .polaroid p {
-        font-size: 0.8rem;
-    }
 }
+
 </style>
+
 </head>
 
 <body>
 
-<button class="music-btn" id="musicButton" onclick="toggleMusic()">
-🎵 Music: OFF
-</button>
+<!-- =====================================
+     BACKGROUND VIDEO
+===================================== -->
 
-<!-- PAGE 1: OPENING -->
+<video
+    id="bgVideo"
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="metadata">
+
+    <source
+        src="background.mp4"
+        type="video/mp4">
+
+</video>
+
+<div class="video-overlay"></div>
+
+<!-- FLOATING EMOJIS -->
+
+<div id="floatingContainer"></div>
+
+<!-- =====================================
+     PAGE 1: OPENING
+===================================== -->
 
 <section class="page active" id="page1">
-    <div class="card">
 
-        <div class="teddy" onclick="teddyMessage()">🧸</div>
+    <div class="big-teddy">🧸</div>
 
-        <h1>Happy Birthday,<br>Devananda! 🎂</h1>
+    <h1 class="glow">
+        Happy Birthday,<br>
+        Devananda!
+    </h1>
 
-        <p>
-            A little surprise has been waiting for you...
-            and today, it's finally your turn to open it.
-        </p>
+    <p>
+        A little surprise is waiting for you.
+    </p>
 
-        <p>Are you ready to continue?</p>
+    <h2>Do you want to continue? 🎁</h2>
 
-        <button class="main-btn" onclick="startSurprise()">
-            YES! ✨
+    <div>
+
+        <button onclick="startSurprise()">
+            YES! 💖
         </button>
 
-        <button class="secondary-btn" onclick="noButton()">
-            Not yet 🙈
+        <button class="secondary" onclick="noButton()">
+            NO 🙈
         </button>
-
-        <footer>Made with a little extra care 💗</footer>
 
     </div>
+
+    <p id="openingMessage"></p>
+
 </section>
 
-<!-- PAGE 2: SECRET GIFT -->
+<!-- =====================================
+     PAGE 2: GIFT
+===================================== -->
 
 <section class="page" id="page2">
-    <div class="card">
 
-        <h2>A little gift for you 🎁</h2>
+    <h1>A little gift for you 🎁</h1>
 
-        <p>
-            Every birthday deserves a surprise.
-            But this one comes with a tiny friend.
-        </p>
+    <p>
+        Something special is hiding inside.
+    </p>
 
-        <div class="gift-box" id="giftBox" onclick="openGift()">
-            🎁
-        </div>
-
-        <p id="giftText">Tap the gift box to open it!</p>
-
-        <button class="main-btn hidden" id="giftNext" onclick="goToPage(3)">
-            Let's continue ✨
-        </button>
-
+    <div class="gift" onclick="openGift()">
+        🎁
     </div>
+
+    <p id="giftMessage"></p>
+
+    <button onclick="goToPage(3)">
+        Continue ✨
+    </button>
+
 </section>
 
-<!-- PAGE 3: FOUR BALLOONS -->
+<!-- =====================================
+     PAGE 3: BALLOONS
+===================================== -->
 
 <section class="page" id="page3">
-    <div class="card">
 
-        <h2>Pop the balloons! 🎈</h2>
+    <h1>Pop the balloons! 🎈</h1>
 
-        <p>
-            Each balloon has a little word for you.
-            Pop all four to discover the message.
-        </p>
+    <p>
+        Each balloon has a little word for you.
+    </p>
 
-        <div class="balloon-area">
+    <div class="balloon-container">
 
-            <span class="balloon" onclick="popBalloon(this,0)">🎈</span>
-            <span class="balloon" onclick="popBalloon(this,1)">🎈</span>
-            <span class="balloon" onclick="popBalloon(this,2)">🎈</span>
-            <span class="balloon" onclick="popBalloon(this,3)">🎈</span>
-
-        </div>
-
-        <div class="word-reveal" id="wordReveal"></div>
-
-        <p id="balloonCount">0 / 4 balloons popped</p>
-
-        <button class="main-btn hidden" id="balloonNext" onclick="goToPage(4)">
-            One more surprise 🌟
-        </button>
-
-    </div>
-</section>
-
-<!-- PAGE 4: GOLDEN BALLOON -->
-
-<section class="page" id="page4">
-    <div class="card">
-
-        <h2>Wait... one more! 🌟</h2>
-
-        <p>
-            Four balloons were not enough.
-            There's one more thing I hope you remember.
-        </p>
-
-        <div class="gold-balloon" id="goldBalloon" onclick="popGoldBalloon()">
+        <div class="balloon"
+             onclick="popBalloon(this, 'You')">
             🎈
         </div>
 
-        <p id="goldMessage" class="word-reveal">
-            Tap the golden balloon...
-        </p>
+        <div class="balloon"
+             onclick="popBalloon(this, 'are')">
+            🎈
+        </div>
 
-        <button class="main-btn hidden" id="goldNext" onclick="goToPage(5)">
-            Birthday cake time 🎂
-        </button>
+        <div class="balloon"
+             onclick="popBalloon(this, 'so')">
+            🎈
+        </div>
+
+        <div class="balloon"
+             onclick="popBalloon(this, 'special')">
+            🎈
+        </div>
 
     </div>
+
+    <h2 id="balloonWords" class="glow"></h2>
+
+    <button onclick="goToPage(4)">
+        Continue 🎈
+    </button>
+
 </section>
 
-<!-- PAGE 5: CAKE -->
+<!-- =====================================
+     PAGE 4: GOLDEN BALLOON
+===================================== -->
+
+<section class="page" id="page4">
+
+    <h1>One last balloon... ✨</h1>
+
+    <p>
+        This one is a little different.
+    </p>
+
+    <div class="balloon-container">
+
+        <div class="balloon"
+             onclick="goldenBalloon(this)">
+            ⭐
+        </div>
+
+    </div>
+
+    <p id="goldenMessage" class="glow"></p>
+
+    <button onclick="goToPage(5)">
+        Continue 💛
+    </button>
+
+</section>
+
+<!-- =====================================
+     PAGE 5: CAKE
+===================================== -->
 
 <section class="page" id="page5">
-    <div class="card">
 
-        <h2>Make a birthday wish 🎂</h2>
+    <h1>Make a birthday wish! 🎂</h1>
 
-        <p>
-            Close your eyes for a moment,
-            think of something beautiful,
-            and make a wish.
-        </p>
-
-        <div>
-            <span class="candle" id="candle">🕯️</span>
-        </div>
-
-        <div class="cake" id="cake">🎂</div>
-
-        <button class="main-btn" id="blowButton" onclick="blowCandle()">
-            Blow the candle 🌬️
-        </button>
-
-        <p id="cakeMessage"></p>
-
-        <button class="main-btn hidden" id="cutButton" onclick="cutCake()">
-            Cut the cake! 🍰
-        </button>
-
-        <button class="main-btn hidden" id="cakeNext" onclick="goToPage(6)">
-            A bouquet for you 💐
-        </button>
-
+    <div class="cake">
+        🎂
     </div>
+
+    <p>
+        Take a deep breath and blow the candle.
+    </p>
+
+    <button onclick="blowCandle()">
+        Blow the candle 🕯️
+    </button>
+
+    <p id="cakeMessage" class="glow"></p>
+
+    <button onclick="cutCake()">
+        Cut the cake 🎉
+    </button>
+
+    <button onclick="goToPage(6)">
+        Continue 💐
+    </button>
+
 </section>
 
-<!-- PAGE 6: BOUQUET -->
+<!-- =====================================
+     PAGE 6: BOUQUET
+===================================== -->
 
 <section class="page" id="page6">
-    <div class="card">
 
-        <h2>Flowers for someone special 💐</h2>
+    <h1>A bouquet for you 💐</h1>
 
-        <p>
-            Flowers may fade,
-            but the happiness they bring
-            can stay for a long time.
-        </p>
+    <p>
+        Tap the flowers to open your surprise.
+    </p>
 
-        <div class="bouquet" id="bouquet" onclick="openBouquet()">
-            💐
-        </div>
-
-        <p id="bouquetMessage">Tap the bouquet to open it.</p>
-
-        <button class="main-btn hidden" id="bouquetNext" onclick="goToPage(7)">
-            A few little moments 📸
-        </button>
-
+    <div class="bouquet" onclick="openBouquet()">
+        💐
     </div>
+
+    <p id="bouquetMessage" class="glow"></p>
+
+    <button onclick="goToPage(7)">
+        Continue 📸
+    </button>
+
 </section>
 
-<!-- PAGE 7: FOUR JPEG PHOTOS -->
+<!-- =====================================
+     PAGE 7: PHOTOS + VIDEOS
+===================================== -->
 
 <section class="page" id="page7">
-    <div class="card">
 
-        <h2>A few little moments... 📸</h2>
+    <h1>Little memories 📸</h1>
 
-        <p>
-            Some memories deserve their own little place.
-            Here are four moments to keep close.
+    <p>
+        Some moments deserve to be kept forever.
+    </p>
+
+    <!-- FOUR PHOTOS -->
+
+    <div class="photo-gallery">
+
+        <div class="photo-card">
+
+            <img src="photo1.jpeg"
+                 alt="Birthday memory 1">
+
+            <p>Memory 1 ✨</p>
+
+        </div>
+
+        <div class="photo-card">
+
+            <img src="photo2.jpeg"
+                 alt="Birthday memory 2">
+
+            <p>Memory 2 🌸</p>
+
+        </div>
+
+        <div class="photo-card">
+
+            <img src="photo3.jpeg"
+                 alt="Birthday memory 3">
+
+            <p>Memory 3 💖</p>
+
+        </div>
+
+        <div class="photo-card">
+
+            <img src="photo4.jpeg"
+                 alt="Birthday memory 4">
+
+            <p>Memory 4 🌷</p>
+
+        </div>
+
+    </div>
+
+    <!-- HER TWO REEL VIDEOS -->
+
+    <div class="video-moments">
+
+        <h2 class="video-heading">
+            A little moment of you ✨
+        </h2>
+
+        <p class="video-description">
+            Some moments are too beautiful
+            to stay just in photographs. 💖
         </p>
 
-        <div class="photo-gallery">
+        <div class="reel-gallery">
 
-            <div class="polaroid">
-                <img src="photo1.jpeg" alt="Birthday memory 1">
-                <p>A moment worth keeping ✨</p>
+            <!-- VIDEO 1 -->
+
+            <div class="reel-card">
+
+                <div class="video-decoration">
+                    🌸 A beautiful moment
+                </div>
+
+                <video
+                    controls
+                    playsinline
+                    preload="metadata"
+                    poster="photo1.jpeg">
+
+                    <source
+                        src="video1.mp4"
+                        type="video/mp4">
+
+                    Your browser does not support this video.
+
+                </video>
+
+                <p class="reel-caption">
+                    A little memory to keep ✨
+                </p>
+
             </div>
 
-            <div class="polaroid">
-                <img src="photo2.jpeg" alt="Birthday memory 2">
-                <p>A smile that brightens the day 💗</p>
-            </div>
+            <!-- VIDEO 2 -->
 
-            <div class="polaroid">
-                <img src="photo3.jpeg" alt="Birthday memory 3">
-                <p>A memory to treasure 🌸</p>
-            </div>
+            <div class="reel-card">
 
-            <div class="polaroid">
-                <img src="photo4.jpeg" alt="Birthday memory 4">
-                <p>One for the scrapbook 🌷</p>
+                <div class="video-decoration">
+                    🦋 Just being you
+                </div>
+
+                <video
+                    controls
+                    playsinline
+                    preload="metadata"
+                    poster="photo2.jpeg">
+
+                    <source
+                        src="video2.mp4"
+                        type="video/mp4">
+
+                    Your browser does not support this video.
+
+                </video>
+
+                <p class="reel-caption">
+                    Keep shining in your own way 💖
+                </p>
+
             </div>
 
         </div>
 
-        <p>
-            May you make many more beautiful memories
-            in the year ahead.
-        </p>
-
-        <button class="main-btn" onclick="goToPage(8)">
-            Look at the stars 🌌
-        </button>
-
     </div>
+
+    <button onclick="goToPage(8)">
+        Continue 🌙
+    </button>
+
 </section>
 
-<!-- PAGE 8: BIRTHDAY UNIVERSE -->
+<!-- =====================================
+     PAGE 8: UNIVERSE
+===================================== -->
 
-<section class="page universe" id="page8">
-    <div class="card">
+<section class="page" id="page8">
 
-        <div class="moon">🌙</div>
+    <h1>Your birthday universe 🌌</h1>
 
-        <h2>A little birthday universe</h2>
+    <div class="universe" id="universe">
 
-        <p>
-            Somewhere in this huge universe,
-            today is a special day because
-            someone wonderful was born.
-        </p>
+        <div class="moon">
+            🌙
+        </div>
 
-        <p>
-            The stars don't need to compete
-            to shine beautifully.
-            Neither do you.
-        </p>
-
-        <p>
-            Keep growing at your own pace.
-            Your story is still unfolding.
-        </p>
-
-        <button class="main-btn" onclick="goToPage(9)">
-            There's a letter for you 💌
-        </button>
+        <h2 class="glow">
+            You deserve a beautiful universe.
+        </h2>
 
     </div>
+
+    <p>
+        May your days be filled with peace,
+        happiness and wonderful surprises.
+    </p>
+
+    <button onclick="goToPage(9)">
+        Continue 💌
+    </button>
+
 </section>
 
-<!-- PAGE 9: LETTER -->
+<!-- =====================================
+     PAGE 9: LETTER
+===================================== -->
 
 <section class="page" id="page9">
-    <div class="card">
 
-        <h2>A little letter 💌</h2>
+    <h1>A little birthday letter 💌</h1>
 
-        <p class="small-note">Take your time reading this.</p>
+    <div class="letter-box">
 
-        <div class="letter" id="letterText"></div>
-
-        <button class="main-btn hidden" id="letterNext" onclick="goToPage(10)">
-            One last little thing 💗
-        </button>
+        <div id="letterText"></div>
 
     </div>
+
+    <button onclick="startLetter()">
+        Read your letter ✨
+    </button>
+
+    <button onclick="goToPage(10)">
+        Continue ❤️
+    </button>
+
 </section>
 
-<!-- PAGE 10: SECRET HEART -->
+<!-- =====================================
+     PAGE 10: SECRET HEART
+===================================== -->
 
 <section class="page" id="page10">
-    <div class="card">
 
-        <h2>There's something hidden here...</h2>
+    <h1>One final secret... ❤️</h1>
 
-        <p>
-            Sometimes the smallest things
-            hold the sweetest messages.
-        </p>
+    <p>
+        There's something hidden here.
+    </p>
 
-        <div class="heart" onclick="revealHeart()">💗</div>
-
-        <p id="heartMessage" class="hidden">
-            On your hardest days,
-            please remember that you are still
-            worthy of happiness, kindness,
-            and beautiful beginnings.
-        </p>
-
-        <button class="main-btn hidden" id="heartNext" onclick="goToPage(11)">
-            Finish the surprise 🎉
-        </button>
-
+    <div class="secret-heart"
+         onclick="revealHeart()">
+        ❤️
     </div>
+
+    <p id="heartMessage" class="glow"></p>
+
+    <button onclick="goToPage(11)">
+        Final surprise 🎉
+    </button>
+
 </section>
 
-<!-- PAGE 11: FINAL CELEBRATION -->
+<!-- =====================================
+     PAGE 11: FINAL
+===================================== -->
 
 <section class="page" id="page11">
-    <div class="card">
 
-        <div class="teddy">🧸🎉</div>
-
-        <h1>Happy Birthday,<br>Devananda! 🎂</h1>
-
-        <p>
-            This website ends here...
-            but your story is only getting started.
-        </p>
-
-        <p>
-            Keep smiling.
-            Keep dreaming.
-            Keep becoming the person
-            you're proud to be.
-        </p>
-
-        <h2>Keep shining! ✨</h2>
-
-        <button class="main-btn" onclick="finalCelebration()">
-            Celebrate again 🎊
-        </button>
-
-        <footer>With warm birthday wishes 💗</footer>
-
+    <div class="big-teddy">
+        🧸
     </div>
+
+    <h1 class="glow">
+        Happy Birthday,<br>
+        Devananda! 🎂
+    </h1>
+
+    <p>
+        This website ends here...
+        but your story is only getting started.
+    </p>
+
+    <p>
+        Keep smiling, keep dreaming,
+        and keep being wonderfully you.
+    </p>
+
+    <h2>
+        Have the most beautiful year ahead! 🌸
+    </h2>
+
+    <button onclick="finalCelebration()">
+        Celebrate again 🎉
+    </button>
+
+    <p class="footer">
+        Made with care and birthday wishes 💖
+    </p>
+
 </section>
+
+<!-- =====================================
+     POPUP
+===================================== -->
+
+<div id="popup" style="display:none;"></div>
 
 <script>
 
-/* PAGE NAVIGATION */
+/* =====================================
+   PAGE NAVIGATION
+===================================== */
 
 function goToPage(pageNumber) {
 
     document.querySelectorAll(".page").forEach(page => {
+
         page.classList.remove("active");
+
     });
 
-    document.getElementById("page" + pageNumber).classList.add("active");
+    document.getElementById("page" + pageNumber)
+        .classList.add("active");
 
-    window.scrollTo(0, 0);
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
 
-    if (pageNumber === 2) changeMusic("gift");
-
-    if (pageNumber === 3 || pageNumber === 4) {
-        changeMusic("balloons");
-    }
-
-    if (pageNumber === 5) changeMusic("cake");
-
-    if (pageNumber === 6) changeMusic("gift");
-
-    if (pageNumber === 7) changeMusic("photos");
+    changeMusic(pageNumber);
 
     if (pageNumber === 8) {
-        changeMusic("universe");
         createStars();
     }
 
     if (pageNumber === 9) {
-        changeMusic("letter");
         startLetter();
     }
 
-    if (pageNumber === 11) {
-        changeMusic("celebration");
-        confetti();
-    }
 }
 
-/* FLOATING BACKGROUND */
+/* =====================================
+   BACKGROUND VIDEO
+===================================== */
 
-const floatingItems = ["💗", "✨", "🌸", "💖", "🌷", "⭐"];
+const bgVideo = document.getElementById("bgVideo");
 
-function createFloatingItem() {
+function playVideo() {
 
-    const item = document.createElement("div");
+    bgVideo.play().catch(() => {
 
-    item.className = "floating";
+        console.log(
+            "Background video will play after interaction."
+        );
 
-    item.textContent = floatingItems[
-        Math.floor(Math.random() * floatingItems.length)
-    ];
+    });
 
-    item.style.left = Math.random() * 100 + "vw";
-
-    item.style.fontSize =
-        (18 + Math.random() * 25) + "px";
-
-    item.style.animationDuration =
-        (6 + Math.random() * 6) + "s";
-
-    document.body.appendChild(item);
-
-    setTimeout(() => item.remove(), 12000);
 }
 
-setInterval(createFloatingItem, 700);
+document.addEventListener("click", playVideo);
 
-/* POPUP */
-
-function showPopup(message) {
-
-    const oldPopup = document.querySelector(".popup");
-
-    if (oldPopup) oldPopup.remove();
-
-    const popup = document.createElement("div");
-
-    popup.className = "popup";
-
-    const title = document.createElement("h2");
-    title.textContent = "💗";
-
-    const text = document.createElement("p");
-    text.textContent = message;
-
-    const button = document.createElement("button");
-
-    button.className = "main-btn";
-    button.textContent = "Okay ✨";
-    button.onclick = () => popup.remove();
-
-    popup.appendChild(title);
-    popup.appendChild(text);
-    popup.appendChild(button);
-
-    document.body.appendChild(popup);
-}
-
-/* OPENING */
+/* =====================================
+   OPENING
+===================================== */
 
 function startSurprise() {
 
-    startMusic();
-
-    changeMusic("opening");
-
-    confetti();
-
     showPopup(
-        "Yay! Your little birthday adventure begins now. Get ready for some surprises!"
+        "🎁 Surprise time!",
+        "A little journey filled with birthday wishes is waiting for you."
     );
+
+    createConfetti();
 
     setTimeout(() => {
 
-        const popup = document.querySelector(".popup");
-
-        if (popup) popup.remove();
+        closePopup();
 
         goToPage(2);
 
-    }, 1800);
+    }, 2500);
+
 }
 
 function noButton() {
 
-    showPopup(
-        "No worries! The surprise will patiently wait for you. Take your time! 🧸"
-    );
+    document.getElementById("openingMessage").innerHTML =
+        "Are you sure? There's a teddy waiting for you! 🧸";
+
 }
 
-/* GIFT BOX */
+/* =====================================
+   POPUP
+===================================== */
+
+function showPopup(title, message) {
+
+    const popup = document.getElementById("popup");
+
+    popup.style.display = "block";
+
+    popup.innerHTML = `
+        <div class="popup">
+
+            <div class="popup-content">
+
+                <h2>${title}</h2>
+
+                <p>${message}</p>
+
+                <button onclick="closePopup()">
+                    Okay 💖
+                </button>
+
+            </div>
+
+        </div>
+    `;
+
+}
+
+function closePopup() {
+
+    document.getElementById("popup").style.display = "none";
+
+}
+
+/* =====================================
+   GIFT
+===================================== */
 
 let giftOpened = false;
 
@@ -1040,248 +1438,168 @@ function openGift() {
 
     giftOpened = true;
 
-    const giftBox = document.getElementById("giftBox");
+    document.querySelector(".gift").innerHTML = "🧸";
 
-    giftBox.style.transform = "scale(0) rotate(180deg)";
+    document.getElementById("giftMessage").innerHTML =
+        "Surprise! A little teddy to remind you to stay happy and keep going. 💖";
 
-    setTimeout(() => {
+    createConfetti();
 
-        giftBox.textContent = "🧸";
-
-        giftBox.style.transform = "scale(1)";
-
-        giftBox.style.animation = "teddyFloat 2s infinite";
-
-    }, 350);
-
-    document.getElementById("giftText").textContent =
-        "Surprise! Your tiny birthday teddy is here!";
-
-    document.getElementById("giftNext").classList.remove("hidden");
-
-    confetti();
-
-    playSound(880);
-
-    speak("Surprise! Happy birthday!");
 }
 
-/* TEDDY MESSAGES */
-
-const teddyMessages = [
-    "You deserve a day full of happiness! 💗",
-    "Never forget how far you've come. ✨",
-    "You are stronger than you think. 🌷",
-    "Keep being your wonderful self. 🧸",
-    "Your dreams deserve a chance. 🌟",
-    "Take life one beautiful step at a time. 💐"
-];
-
-function teddyMessage() {
-
-    const message = teddyMessages[
-        Math.floor(Math.random() * teddyMessages.length)
-    ];
-
-    showPopup(message);
-
-    playSound(700);
-}
-
-/* FOUR BALLOONS */
+/* =====================================
+   BALLOONS
+===================================== */
 
 let poppedBalloons = 0;
 
-const balloonWords = [
-    "You",
-    "are",
-    "so",
-    "special"
-];
+function popBalloon(balloon, word) {
 
-function popBalloon(balloon, index) {
+    if (balloon.dataset.popped === "true") return;
 
-    if (balloon.classList.contains("pop")) return;
+    balloon.dataset.popped = "true";
 
-    balloon.classList.add("pop");
+    balloon.style.animation = "none";
+
+    balloon.style.transform = "scale(0)";
+
+    balloon.style.opacity = "0";
+
+    balloon.style.pointerEvents = "none";
+
+    document.getElementById("balloonWords").innerHTML +=
+        word + " ";
 
     poppedBalloons++;
 
-    document.getElementById("wordReveal").textContent =
-        balloonWords[index];
-
-    document.getElementById("balloonCount").textContent =
-        poppedBalloons + " / 4 balloons popped";
-
-    playSound(600 + index * 150);
-
-    setTimeout(() => {
-        balloon.style.visibility = "hidden";
-    }, 300);
+    playTone(650, 0.1);
 
     if (poppedBalloons === 4) {
 
-        document.getElementById("wordReveal").textContent =
-            "You are so special! 💗";
+        showPopup(
+            "You are so special! 💖",
+            "And never forget that. Not even on your hardest days."
+        );
 
-        document.getElementById("balloonNext").classList.remove("hidden");
+        createConfetti();
 
-        confetti();
-
-        speak("You are so special!");
     }
+
 }
 
-/* GOLDEN BALLOON */
+/* =====================================
+   GOLDEN BALLOON
+===================================== */
 
-let goldPopped = false;
+function goldenBalloon(balloon) {
 
-function popGoldBalloon() {
+    balloon.style.transform = "scale(0)";
 
-    if (goldPopped) return;
+    balloon.style.opacity = "0";
 
-    goldPopped = true;
-
-    document.getElementById("goldBalloon").classList.add("pop");
-
-    document.getElementById("goldMessage").textContent =
+    document.getElementById("goldenMessage").innerHTML =
         "And never forget that. Not even on your hardest days. 💛";
 
-    document.getElementById("goldNext").classList.remove("hidden");
+    createConfetti();
 
-    confetti();
-
-    playSound(1000);
-
-    speak("You are special. Even on your hardest days.");
 }
 
-/* CAKE */
-
-let candleBlown = false;
-
-let cakeCut = false;
+/* =====================================
+   CAKE
+===================================== */
 
 function blowCandle() {
 
-    if (candleBlown) return;
+    document.getElementById("cakeMessage").innerHTML =
+        "The candle is out! Make your wish and keep it safe. 🌟";
 
-    candleBlown = true;
+    playBirthdayTune();
 
-    document.getElementById("candle").textContent = "💨";
-
-    document.getElementById("cakeMessage").textContent =
-        "Wish made! May beautiful things find their way to you. ✨";
-
-    document.getElementById("blowButton").style.display = "none";
-
-    document.getElementById("cutButton").classList.remove("hidden");
-
-    playSound(500);
-
-    confetti();
-
-    speak("Make a wish!");
 }
 
 function cutCake() {
 
-    if (cakeCut) return;
+    document.getElementById("cakeMessage").innerHTML =
+        "Cake time! May your year be as sweet as this moment. 🎂";
 
-    cakeCut = true;
+    createConfetti();
 
-    document.getElementById("cake").textContent = "🍰";
+    showPopup(
+        "Cake celebration! 🎂",
+        "Wishing you a year full of happiness, laughter and lovely surprises."
+    );
 
-    document.getElementById("cakeMessage").textContent =
-        "Cake cut! Sending you a big slice of happiness! 🎂";
-
-    document.getElementById("cutButton").style.display = "none";
-
-    document.getElementById("cakeNext").classList.remove("hidden");
-
-    confetti();
-
-    playSound(900);
 }
 
-/* BOUQUET */
-
-let bouquetOpened = false;
+/* =====================================
+   BOUQUET
+===================================== */
 
 function openBouquet() {
 
-    if (bouquetOpened) return;
+    document.getElementById("bouquetMessage").innerHTML =
+        "A flower for every beautiful thing you bring into the world. 💐";
 
-    bouquetOpened = true;
+    playTone(550, 0.2);
 
-    document.getElementById("bouquet").classList.add("open");
-
-    document.getElementById("bouquetMessage").textContent =
-        "A little bouquet for a beautiful soul. May your days be filled with kindness, peace and joy. 🌸";
-
-    document.getElementById("bouquetNext").classList.remove("hidden");
-
-    confetti();
-
-    playSound(750);
 }
 
-/* UNIVERSE STARS */
+/* =====================================
+   UNIVERSE STARS
+===================================== */
 
 function createStars() {
 
-    const universe = document.getElementById("page8");
+    const universe = document.getElementById("universe");
 
-    if (universe.dataset.starsCreated === "yes") return;
+    if (universe.dataset.created === "true") return;
 
-    universe.dataset.starsCreated = "yes";
+    universe.dataset.created = "true";
 
     for (let i = 0; i < 45; i++) {
 
-        const star = document.createElement("span");
+        const star = document.createElement("div");
 
         star.className = "star";
 
-        star.textContent = Math.random() > 0.5 ? "✦" : "·";
+        star.innerHTML = "✦";
 
-        star.style.left = Math.random() * 100 + "%";
+        star.style.left = Math.random() * 95 + "%";
 
-        star.style.top = Math.random() * 100 + "%";
+        star.style.top = Math.random() * 95 + "%";
 
         star.style.fontSize =
-            (8 + Math.random() * 20) + "px";
+            (Math.random() * 12 + 8) + "px";
 
         star.style.animationDelay =
-            Math.random() * 3 + "s";
+            Math.random() * 2 + "s";
 
         universe.appendChild(star);
+
     }
+
 }
 
-/* TYPEWRITER LETTER */
+/* =====================================
+   LETTER TYPEWRITER
+===================================== */
 
 const birthdayLetter = `Dear Devananda,
 
-Happy Birthday! 💗
+Today is all about celebrating you and the wonderful person you are.
 
-I hope this new chapter of your life brings you peaceful mornings, genuine smiles, beautiful memories and people who appreciate the wonderful person you are.
+I hope this new chapter brings you peaceful mornings, genuine smiles, beautiful memories and countless reasons to feel proud of yourself.
 
-You have your own kind of sparkle. Never feel that you have to become someone else to be enough.
+Never forget how much potential you carry within you. Even on difficult days, remember that you are stronger than you think and that every little step forward matters.
 
-Keep being brave.
-Keep believing in your dreams.
-Keep choosing happiness whenever you can.
+May your dreams grow bigger, your worries become lighter and your heart always find reasons to smile.
 
-Even on the days when life feels a little difficult, remember that every sunrise brings another chance to begin again.
+Keep shining in your own way.
 
-May this year give you reasons to smile that you never expected.
+Happy Birthday! 🎂
 
-You deserve a life filled with love, laughter, peace and endless possibilities.
-
-Happy Birthday once again! 🎂
-
-Keep shining,
-and never stop being you. ✨`;
+With lots of birthday wishes,
+Your friend 💖`;
 
 let letterStarted = false;
 
@@ -1291,269 +1609,265 @@ function startLetter() {
 
     letterStarted = true;
 
-    const letterElement = document.getElementById("letterText");
+    const letterElement =
+        document.getElementById("letterText");
 
     let index = 0;
 
-    function typeNextCharacter() {
+    letterElement.innerHTML = "";
+
+    function typeLetter() {
 
         if (index < birthdayLetter.length) {
 
-            letterElement.textContent +=
-                birthdayLetter.charAt(index);
+            letterElement.innerHTML +=
+                birthdayLetter.charAt(index) === "\n"
+                ? "<br>"
+                : birthdayLetter.charAt(index);
 
             index++;
 
-            setTimeout(typeNextCharacter, 35);
-
-        } else {
-
-            document.getElementById("letterNext").classList.remove("hidden");
+            setTimeout(typeLetter, 35);
 
         }
+
     }
 
-    typeNextCharacter();
+    typeLetter();
+
 }
 
-/* SECRET HEART */
-
-let heartRevealed = false;
+/* =====================================
+   SECRET HEART
+===================================== */
 
 function revealHeart() {
 
-    if (heartRevealed) return;
+    document.getElementById("heartMessage").innerHTML =
+        "You deserve kindness, peace, happiness and a life filled with beautiful moments. ❤️";
 
-    heartRevealed = true;
+    createConfetti();
 
-    document.getElementById("heartMessage").classList.remove("hidden");
-
-    document.getElementById("heartNext").classList.remove("hidden");
-
-    confetti();
-
-    playSound(900);
-
-    speak(
-        "On your hardest days, remember that you are worthy of happiness, kindness, and beautiful beginnings."
-    );
 }
 
-/* FINAL CELEBRATION */
+/* =====================================
+   FINAL CELEBRATION
+===================================== */
 
 function finalCelebration() {
 
-    confetti();
+    createConfetti();
+
+    playBirthdayTune();
 
     showPopup(
-        "Happy Birthday, Devananda! May your next chapter be your most beautiful one yet! 🎂💗"
+        "Happy Birthday! 🎉",
+        "May this year bring you everything your heart has been wishing for."
     );
 
-    playSound(1100);
-
-    speak("Happy birthday, Devananda!");
 }
 
-/* CONFETTI */
+/* =====================================
+   CONFETTI
+===================================== */
 
-function confetti() {
+function createConfetti() {
 
-    const items = ["🎉", "✨", "💗", "🌸", "🎊", "⭐"];
+    const symbols = [
+        "✨", "💖", "🌸", "🎉", "⭐", "💛"
+    ];
 
-    for (let i = 0; i < 45; i++) {
+    for (let i = 0; i < 70; i++) {
 
-        const item = document.createElement("div");
+        const confetti = document.createElement("div");
 
-        item.className = "confetti";
+        confetti.className = "confetti";
 
-        item.textContent = items[
-            Math.floor(Math.random() * items.length)
+        confetti.innerHTML =
+            symbols[
+                Math.floor(Math.random() * symbols.length)
+            ];
+
+        confetti.style.left =
+            Math.random() * 100 + "vw";
+
+        confetti.style.animationDuration =
+            (Math.random() * 3 + 2) + "s";
+
+        confetti.style.fontSize =
+            (Math.random() * 15 + 10) + "px";
+
+        document.body.appendChild(confetti);
+
+        setTimeout(() => {
+
+            confetti.remove();
+
+        }, 5000);
+
+    }
+
+}
+
+/* =====================================
+   FLOATING EMOJIS
+===================================== */
+
+const floatingSymbols = [
+    "🌸", "💖", "✨", "🌷", "⭐", "🦋"
+];
+
+function createFloating() {
+
+    const container =
+        document.getElementById("floatingContainer");
+
+    const floating = document.createElement("div");
+
+    floating.className = "floating";
+
+    floating.innerHTML =
+        floatingSymbols[
+            Math.floor(Math.random() * floatingSymbols.length)
         ];
 
-        item.style.left = Math.random() * 100 + "vw";
+    floating.style.left =
+        Math.random() * 100 + "vw";
 
-        item.style.fontSize =
-            (15 + Math.random() * 25) + "px";
+    floating.style.animationDuration =
+        (Math.random() * 8 + 8) + "s";
 
-        item.style.animationDuration =
-            (2 + Math.random() * 3) + "s";
+    container.appendChild(floating);
 
-        document.body.appendChild(item);
+    setTimeout(() => {
 
-        setTimeout(() => item.remove(), 5000);
-    }
+        floating.remove();
+
+    }, 16000);
+
 }
 
-/* GENERATED BIRTHDAY MUSIC */
+setInterval(createFloating, 900);
 
-let audioContext = null;
+/* =====================================
+   GENERATED AUDIO
+===================================== */
 
-let musicTimer = null;
+let audioContext;
 
-let musicPlaying = false;
+function playTone(frequency, duration) {
 
-let currentMusicScene = "opening";
+    try {
 
-let musicIndex = 0;
+        if (!audioContext) {
 
-const musicPatterns = {
+            audioContext = new (
+                window.AudioContext ||
+                window.webkitAudioContext
+            )();
 
-    opening: [523, 659, 784, 659, 587, 659, 523],
-
-    gift: [523, 587, 659, 784, 659, 587],
-
-    balloons: [659, 784, 880, 784, 659, 587],
-
-    cake: [523, 659, 784, 1046, 880, 784, 659],
-
-    photos: [523, 587, 659, 784, 659, 523],
-
-    universe: [392, 523, 659, 523, 440, 523],
-
-    letter: [392, 440, 523, 440, 392, 349],
-
-    celebration: [523, 659, 784, 1046, 988, 880, 784, 659]
-};
-
-function getAudioContext() {
-
-    if (!audioContext) {
-
-        const AudioContextClass =
-            window.AudioContext || window.webkitAudioContext;
-
-        if (AudioContextClass) {
-            audioContext = new AudioContextClass();
         }
+
+        if (audioContext.state === "suspended") {
+
+            audioContext.resume();
+
+        }
+
+        const oscillator =
+            audioContext.createOscillator();
+
+        const gain =
+            audioContext.createGain();
+
+        oscillator.type = "sine";
+
+        oscillator.frequency.value = frequency;
+
+        gain.gain.setValueAtTime(
+            0.15,
+            audioContext.currentTime
+        );
+
+        gain.gain.exponentialRampToValueAtTime(
+            0.001,
+            audioContext.currentTime + duration
+        );
+
+        oscillator.connect(gain);
+
+        gain.connect(audioContext.destination);
+
+        oscillator.start();
+
+        oscillator.stop(
+            audioContext.currentTime + duration
+        );
+
+    } catch (error) {
+
+        console.log("Audio unavailable.");
+
     }
 
-    return audioContext;
 }
 
-function playSound(frequency) {
+/* =====================================
+   BIRTHDAY MELODY
+===================================== */
 
-    const context = getAudioContext();
+function playBirthdayTune() {
 
-    if (!context) return;
+    const notes = [
+        523, 523, 587, 523,
+        698, 659, 523, 523,
+        587, 523, 784, 698
+    ];
 
-    if (context.state === "suspended") {
-        context.resume();
+    notes.forEach((note, index) => {
+
+        setTimeout(() => {
+
+            playTone(note, 0.3);
+
+        }, index * 350);
+
+    });
+
+}
+
+/* =====================================
+   SCENE MUSIC
+===================================== */
+
+function changeMusic(pageNumber) {
+
+    if (pageNumber === 2) {
+        playTone(523, 0.2);
     }
 
-    const oscillator = context.createOscillator();
-
-    const gain = context.createGain();
-
-    oscillator.type = "sine";
-
-    oscillator.frequency.value = frequency;
-
-    gain.gain.setValueAtTime(0.12, context.currentTime);
-
-    gain.gain.exponentialRampToValueAtTime(
-        0.001,
-        context.currentTime + 0.5
-    );
-
-    oscillator.connect(gain);
-
-    gain.connect(context.destination);
-
-    oscillator.start();
-
-    oscillator.stop(context.currentTime + 0.5);
-}
-
-function startMusic() {
-
-    const context = getAudioContext();
-
-    if (!context) {
-        showPopup("Your browser doesn't support generated music.");
-        return;
+    if (pageNumber === 3) {
+        playTone(587, 0.2);
     }
 
-    if (context.state === "suspended") {
-        context.resume();
+    if (pageNumber === 5) {
+        playBirthdayTune();
     }
 
-    if (musicPlaying) return;
-
-    musicPlaying = true;
-
-    document.getElementById("musicButton").textContent =
-        "🎵 Music: ON";
-
-    musicIndex = 0;
-
-    musicTimer = setInterval(() => {
-
-        if (!musicPlaying) return;
-
-        const pattern = musicPatterns[currentMusicScene];
-
-        const note = pattern[musicIndex % pattern.length];
-
-        playSound(note);
-
-        musicIndex++;
-
-    }, 550);
-}
-
-function stopMusic() {
-
-    musicPlaying = false;
-
-    if (musicTimer) {
-
-        clearInterval(musicTimer);
-
-        musicTimer = null;
+    if (pageNumber === 8) {
+        playTone(659, 0.3);
     }
 
-    document.getElementById("musicButton").textContent =
-        "🎵 Music: OFF";
 }
 
-function toggleMusic() {
+/* =====================================
+   START
+===================================== */
 
-    if (musicPlaying) {
-        stopMusic();
-    } else {
-        startMusic();
-    }
-}
-
-function changeMusic(scene) {
-
-    currentMusicScene = scene;
-
-    if (musicPlaying) {
-        musicIndex = 0;
-    }
-}
-
-/* OPTIONAL VOICE */
-
-function speak(message) {
-
-    if (!("speechSynthesis" in window)) return;
-
-    window.speechSynthesis.cancel();
-
-    const speech = new SpeechSynthesisUtterance(message);
-
-    speech.rate = 0.9;
-
-    speech.pitch = 1.2;
-
-    speech.volume = 0.8;
-
-    window.speechSynthesis.speak(speech);
-}
+playVideo();
 
 </script>
 
 </body>
+
 </html>
